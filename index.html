@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email List Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: white;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: inline-block;
+            width: 80px;
+            font-weight: normal;
+            color: #333;
+        }
+        
+        input[type="text"], input[type="email"] {
+            padding: 5px;
+            border: 1px solid #ccc;
+            width: 200px;
+            font-size: 14px;
+        }
+        
+        .submit-btn {
+            padding: 5px 15px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .return-btn {
+            padding: 5px 15px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #333;
+            display: inline-block;
+        }
+        
+        .return-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .info-line {
+            margin: 8px 0;
+            color: #333;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        
+        .separator {
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Registration Form Page -->
+    <div id="register" class="page active">
+        <div class="container">
+            <h1>Join our email list</h1>
+            
+            <form id="emailForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="firstName">First name:</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Last name:</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Join</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Thank You Page -->
+    <div id="thankyou" class="page">
+        <div class="container">
+            <h1>Thanks for joining our email list</h1>
+            
+            <div class="info-line">
+                <span class="info-label">Email:</span>
+                <span id="displayEmail"></span>
+            </div>
+            
+            <div class="info-line">
+                <span class="info-label">First name:</span>
+                <span id="displayFirstName"></span>
+            </div>
+            
+            <div class="info-line">
+                <span class="info-label">Last name:</span>
+                <span id="displayLastName"></span>
+            </div>
+            
+            <div class="separator"></div>
+            
+            <div class="info-line">
+                <span class="info-label">Current Date:</span>
+                <span id="currentDate"></span>
+            </div>
+            
+            <div class="info-line">
+                <span class="info-label">First user:</span>
+                <span id="firstUser"></span>
+            </div>
+            
+            <div class="info-line">
+                <span class="info-label">Customer Service Email:</span>
+                <span>customerv@murach.com</span>
+            </div>
+            
+            <div class="separator"></div>
+            
+            <a href="#" class="return-btn" onclick="showPage('register')">Return</a>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function getCurrentDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'short', 
+                month: 'short', 
+                day: '2-digit',
+                year: 'numeric',
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit',
+                timeZoneName: 'short'
+            };
+            return now.toLocaleString('en-US', options).replace(/,/g, '');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            const email = formData.get('email');
+            const firstName = formData.get('firstName');
+            const lastName = formData.get('lastName');
+            
+            // Display results on thank you page
+            document.getElementById('displayEmail').textContent = email;
+            document.getElementById('displayFirstName').textContent = firstName;
+            document.getElementById('displayLastName').textContent = lastName;
+            document.getElementById('currentDate').textContent = getCurrentDateTime();
+            document.getElementById('firstUser').textContent = `${firstName} ${lastName}`;
+            
+            // Show thank you page
+            showPage('thankyou');
+        }
+    </script>
+</body>
+</html>
